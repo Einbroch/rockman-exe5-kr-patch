@@ -28,6 +28,7 @@
 - 원본 일본판 ROM 두 개(해시는 저장소 첫 화면 README 의 표 참고)
 - [TextPet](https://github.com/Prof9/TextPet) 1.0.0 과 EXE5 플러그인(`tools/patch_plugins.py` 가 플러그인을 고쳐 씀)
 - 한글 글꼴 [Galmuri](https://github.com/quiple/galmuri) (Galmuri7 / 9 / 11, OFL 1.1)
+- 에스코어 드림(S-Core Dream 9) — 결과물에는 안 쓰이지만, 빌드가 v0.9.4 부제 블록 크기를 다시 계산해 대사 위치를 고정하는 데 필요
 - 메뉴·이름 칸 글자용 록맨 에그제 1 한국어판 ROM(글리프 추출용)
 - 화면 확인용 Mesen 2
 
