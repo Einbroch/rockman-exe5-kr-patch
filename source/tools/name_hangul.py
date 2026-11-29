@@ -25,7 +25,7 @@ from build_dialogue_poc import assemble
 from exe1k_hangul import KS_COUNT, ink as exe1k_ink, load as exe1k_load
 from exe5_profiles import IWRAM_BASE, IWRAM_ROM_BASE
 
-EXE1K = Path("D:/Games/Kor Patch/CLude/록맨 에그제 2/Battle Network Rockman EXE 1 [K].gba")
+EXE1K = Path("D:/Games/Kor Patch/CLude/Rockman exe 2/Battle Network Rockman EXE 1 [K].gba")
 HANGUL = 11172
 GLYPH = 64
 NO_GLYPH = 0xFFFF

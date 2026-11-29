@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from text_width import line_width  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-EXE4 = ROOT.parents[2] / "록맨 에그제 4/_work/exe4-kr/translations/story_authored"
+EXE4 = ROOT.parents[2] / "Rockman exe 4/_work/exe4-kr/translations/story_authored"
 BATCH = 150
 
 

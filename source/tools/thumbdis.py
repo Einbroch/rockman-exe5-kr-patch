@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT.parents[2] / "록맨 에그제 4/_work/exe4-kr/external/arm_debug_python"))
+sys.path.insert(0, str(ROOT.parents[2] / "Rockman exe 4/_work/exe4-kr/external/arm_debug_python"))
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB  # noqa: E402
 
 

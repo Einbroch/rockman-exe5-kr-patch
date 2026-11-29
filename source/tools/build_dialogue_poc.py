@@ -36,7 +36,7 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
-sys.path.insert(0, str(ROOT.parents[2] / "록맨 에그제 4/_work/exe4-kr/external/arm_debug_python"))
+sys.path.insert(0, str(ROOT.parents[2] / "Rockman exe 4/_work/exe4-kr/external/arm_debug_python"))
 
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, __version__ as CS_VERSION  # noqa: E402
 from keystone import Ks, KS_ARCH_ARM, KS_MODE_THUMB, __version__ as KS_VERSION  # noqa: E402
@@ -513,11 +513,23 @@ def main() -> None:
     pet["puzzle_letters"] = puzzle_letters.build(rom, append, write, colonel_src)
     import result_labels
     pet["result"] = result_labels.build(rom, write, (ROOT.parents[1] / PROFILES["blues"]["rom_name"]).read_bytes())
+    # Title logo: the user's HD Korean logo (tools/logo_hd.py) replaces the
+    # subtitle-only redraw of tools/logo_subtitle.py.  Released saves may hold
+    # text-archive addresses, so the archives must stay where v0.9.4 put them:
+    # the old subtitle blob's space is kept here as a reserve, and the new
+    # logo is appended after the text.
+    import logo_hd
     import logo_subtitle
-    if args.version in logo_subtitle.LOGO:
+    title_rgb = None
+    if args.version in logo_hd.LOGO:
         pal = struct.unpack_from("<256H", (ROOT / ("translations/menu_sources/title_palette_%s.bin" % args.version)).read_bytes())
-        pet["logo"] = logo_subtitle.build(rom, append, write, args.version,
-                                          [((c & 31) << 3, (c >> 5 & 31) << 3, (c >> 10 & 31) << 3) for c in pal])
+        title_rgb = [((c & 31) << 3, (c >> 5 & 31) << 3, (c >> 10 & 31) << 3) for c in pal]
+        sizes = []
+        logo_subtitle.build(bytearray(rom), lambda d, o: sizes.append(len(d)) or 0x7FFFFF,
+                            lambda *a, **k: None, args.version, title_rgb)
+        if len(sizes) != 1:
+            raise SystemExit("logo_subtitle appended %d blobs, expected 1" % len(sizes))
+        append(bytes(sizes[0]), "reserve: v0.9.4 title subtitle blob (keeps text archive addresses)")
 
     # Text.
     tr = load_translation(args.translation)
@@ -607,6 +619,9 @@ def main() -> None:
                             "pointers": len(item["references"]),
                             "payload_bytes": [len(source_payload), len(new_msg)],
                             "ram_bytes": [len(source_payload), ram_bytes]})
+
+    if title_rgb is not None:
+        pet["logo"] = logo_hd.build(rom, append, write, args.version, title_rgb)
 
     while len(rom) % 0x10:
         rom.append(0xFF)

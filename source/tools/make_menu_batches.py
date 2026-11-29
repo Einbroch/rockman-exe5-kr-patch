@@ -18,7 +18,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EXE4 = ROOT.parents[2] / "록맨 에그제 4/_work/exe4-kr/translations"
+EXE4 = ROOT.parents[2] / "Rockman exe 4/_work/exe4-kr/translations"
 FIRST, MAX = 109, 120
 # 0406E08 / 0344808 / 0400F50 / 0401004 / 0421444: table bytes decoded as text.
 NOISE_ARCHIVES = {"0406E08", "0344808", "0400F50", "0401004", "0421444"}
